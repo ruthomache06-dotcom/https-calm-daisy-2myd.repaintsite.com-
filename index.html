@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AJ School of Arts | Create. Play. Discover.</title>
+<meta name="description" content="Art, swimming, video games, basketball, card games and cooking for kids. Classes Thursday to Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#ff6b4a; --coral-dark:#e4512f; --sun:#ffc83d; --sky:#3aa7e0; --mint:#5ccfa3;
+  --ink:#2b2433; --muted:#6d6577; --cream:#fff8ef; --white:#fff; --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Fredoka',sans-serif;line-height:1.1;font-weight:600}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.eyebrow{display:inline-block;font-weight:700;color:var(--coral-dark);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:10px}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+/* buttons */
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover{background:var(--coral-dark);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid #f0e3d2}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fredoka';font-weight:600;font-size:1.2rem}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:1rem}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--coral-dark)}
+.menu-btn{display:none;background:none;border:0;font-size:1.8rem;cursor:pointer}
+@media(max-width:900px){
+  .menu-btn{display:block}
+  nav ul{position:absolute;top:70px;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px;gap:16px;border-bottom:1px solid #f0e3d2;display:none}
+  nav ul.open{display:flex}
+}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);margin-bottom:18px}
+.hero h1 span{color:var(--coral)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:480px;margin-bottom:26px}
+.tag{display:inline-block;background:var(--sun);padding:6px 16px;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:18px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+
+/* image placeholders: replace with <img src="..."> */
+.ph{border-radius:var(--radius);display:grid;place-items:center;text-align:center;padding:16px;color:#fff;font-weight:700;font-size:.9rem;min-height:200px;background:linear-gradient(135deg,var(--sky),var(--mint))}
+.ph.c2{background:linear-gradient(135deg,var(--coral),var(--sun))}
+.ph.c3{background:linear-gradient(135deg,#8e6bd8,var(--sky))}
+.ph.c4{background:linear-gradient(135deg,var(--mint),var(--sun))}
+.ph.tall{min-height:380px}
+img.photo{border-radius:var(--radius);width:100%;height:100%;object-fit:cover}
+
+/* activities */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(43,36,51,.07);display:flex;flex-direction:column}
+.card .ph,.card img{border-radius:0;min-height:190px;height:190px;object-fit:cover}
+.card .body{padding:22px}
+.card h3{font-size:1.4rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+
+/* days */
+.days{background:var(--white)}
+.note{background:#fff3d6;border-left:5px solid var(--sun);padding:14px 18px;border-radius:12px;margin-bottom:28px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--cream);border-radius:var(--radius);overflow:hidden}
+th,td{padding:16px 20px;text-align:left}
+th{background:var(--ink);color:#fff;font-family:'Fredoka';font-weight:500}
+tr:nth-child(even) td{background:#fdf0de}
+.small{color:var(--muted);font-size:.95rem;margin-top:16px}
+
+/* prices */
+.price-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.member{background:var(--coral);color:#fff;border-radius:var(--radius);padding:40px}
+.member h3{font-size:2rem;margin-bottom:10px}
+.member .amt{font-family:'Fredoka';font-size:3.4rem;font-weight:700;line-height:1}
+.member .per{opacity:.9;margin-bottom:18px}
+.member .btn{background:#fff;color:var(--coral-dark);margin-top:20px}
+.dropin{background:var(--white);border-radius:var(--radius);padding:34px;box-shadow:0 8px 24px rgba(43,36,51,.07)}
+.dropin h3{font-size:1.6rem;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px dashed #e5d8c6;font-weight:700}
+.row span:last-child{color:var(--coral-dark);white-space:nowrap}
+@media(max-width:800px){.price-grid{grid-template-columns:1fr}}
+
+/* party */
+.party{background:var(--mint)}
+.party .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.party .eyebrow{color:var(--ink)}
+.party-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.party .wrap{grid-template-columns:1fr}}
+
+/* parents */
+.info{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.info div{background:var(--white);border-radius:var(--radius);padding:26px}
+.info h3{font-size:1.25rem;margin-bottom:6px;color:var(--coral-dark)}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery .ph{min-height:180px}
+.gallery .wide{grid-column:span 2}
+@media(max-width:700px){.gallery{grid-template-columns:1fr 1fr}}
+.video{margin-top:34px}
+.video iframe,.video .ph{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius)}
+
+/* register */
+.register{background:var(--ink);color:#fff}
+.register .lead{color:#cfc7d9}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:12px;border:2px solid transparent;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sun)}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:#1d1824;color:#cfc7d9;padding:56px 0 30px;font-size:.95rem}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer h4{font-family:'Fredoka';color:#fff;margin-bottom:10px;font-weight:500;font-size:1.1rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--sun)}
+.copy{border-top:1px solid #3a3244;padding-top:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:700px){.foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">AJ</span> AJ School of Arts</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#activities">Our activities</a></li>
+        <li><a href="#days">Days &amp; times</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#parties">Birthday parties</a></li>
+        <li><a href="#parents">Parents</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#register">Register your child</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">A little art. A lot of possibility. Classes Thursday–Sunday</span>
+        <h1>Little hands.<br><span>Big possibilities.</span></h1>
+        <p>Art, play and new discoveries for kids at AJ School of Arts. Give their curiosity somewhere to grow.</p>
+        <a class="btn" href="#activities">Find their next adventure</a>
+        <p style="margin-top:14px;font-size:.95rem">Creative days, Thursday to Sunday</p>
+      </div>
+      <!-- Replace with: <img class="photo" src="images/hero.jpg" alt="Outdoor painting table set with easels, blank canvases, brushes and paints"> -->
+      <div class="ph tall c2" role="img" aria-label="Outdoor painting table set with easels, blank canvases, brushes and paints">Outdoor painting table with easels, canvases, brushes and paints</div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <div class="wrap">
+      <span class="eyebrow">Our activities</span>
+      <h2>So much more than an art class.</h2>
+      <p class="lead">For the painters, the players, the little chefs and the kids who want to try it all. There’s room for every kind of curiosity.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ph c2" role="img" aria-label="Children painting colourful pictures at AJ School of Arts">Children painting</div>
+          <div class="body"><h3>Art classes</h3><p>Big ideas, bright colours and something to be proud of. A place for children to explore painting and their creativity.</p></div>
+        </article>
+        <article class="card">
+          <div class="ph" role="img" aria-label="Painting of a smiling girl in goggles swimming underwater">Smiling swimmer</div>
+          <div class="body"><h3>Swimming classes</h3><p>Make a splash and enjoy time in the water.</p></div>
+        </article>
+        <article class="card">
+          <div class="ph c3" role="img" aria-label="Two game controllers in front of a screen showing a games menu">Game controllers</div>
+          <div class="body"><h3>Video games</h3><p>Time to play, explore and enjoy favourite games.</p></div>
+        </article>
+        <article class="card">
+          <div class="ph c2" role="img" aria-label="A basketball dropping through the hoop">Basketball hoop</div>
+          <div class="body"><h3>Basketball</h3><p>Get moving, practise your shots and enjoy the game.</p></div>
+        </article>
+        <article class="card">
+          <div class="ph c4" role="img" aria-label="A hand of colourful Uno cards held over a table">Card games</div>
+          <div class="body"><h3>Card games</h3><p>A little strategy, a little friendly competition and plenty of play.</p></div>
+        </article>
+        <article class="card">
+          <div class="ph c3" role="img" aria-label="Two smiling girls in aprons tasting food they cooked">Young chefs</div>
+          <div class="body"><h3>Cooking classes</h3><p>Hands-on food fun for curious young cooks. Available on Sundays only.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAYS & TIMES -->
+  <section class="days" id="days">
+    <div class="wrap">
+      <span class="eyebrow">Days &amp; times</span>
+      <h2>Make time for a little discovery.</h2>
+      <p class="lead">Choose a day and the session that works for your family.</p>
+      <div class="note">For our young chefs: cooking classes are held on Sundays only.</div>
+      <h3 style="margin-bottom:14px">Our weekly class days</h3>
+      <table>
+        <thead><tr><th>Day</th><th>Morning</th><th>Afternoon</th></tr></thead>
+        <tbody>
+          <tr><td>Thursday</td><td>8:00 am–12:30 pm</td><td>1:30 pm–4:00 pm</td></tr>
+          <tr><td>Friday</td><td>8:00 am–12:30 pm</td><td>1:30 pm–4:00 pm</td></tr>
+          <tr><td>Saturday</td><td>8:00 am–12:30 pm</td><td>1:30 pm–4:00 pm</td></tr>
+          <tr><td>Sunday</td><td>8:00 am–12:30 pm</td><td>1:30 pm–4:00 pm</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Let us know your preferred day and time when you register. The school will confirm your place.</p>
+      <p style="margin-top:22px"><a class="btn" href="#register">Choose a session</a></p>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices">
+    <div class="wrap">
+      <span class="eyebrow">Prices</span>
+      <h2>A session or a whole month of possibilities.</h2>
+      <p class="lead">Pick an activity by the session, or give them a chance to try it all with a monthly membership.</p>
+      <div class="price-grid">
+        <div class="member">
+          <h3>One membership. All the fun.</h3>
+          <div class="amt">KSh 20,000</div>
+          <div class="per">per month</div>
+          <p>Your monthly subscription includes access to all our activities: art, swimming, video games, basketball, card games and Sunday cooking.</p>
+          <a class="btn" href="#register">Choose monthly membership</a>
+        </div>
+        <div class="dropin">
+          <h3>Just dropping in?</h3>
+          <p style="color:var(--muted);margin-bottom:10px">Pay for the activity you choose.</p>
+          <div class="row"><span>Art classes</span><span>KSh 2,000 / session</span></div>
+          <div class="row"><span>Swimming</span><span>KSh 300 / session</span></div>
+          <div class="row"><span>Video games</span><span>KSh 700 / session</span></div>
+          <p class="small">For basketball, card games and Sunday cooking session prices, ask the school.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY PARTIES -->
+  <section class="party" id="parties">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Birthday parties</span>
+        <h2>Celebrate their big day with us.</h2>
+        <p class="lead" style="color:var(--ink)">We host birthday parties in our garden, with long tables dressed and set for your guests. Tell us the date, how many children are coming and the look you’d like, and we’ll help plan the day around it.</p>
+        <a class="btn" href="mailto:ajschoolofarts.kenya@gmail.com?subject=Birthday%20party%20enquiry">Ask about a party</a>
+        <p style="margin-top:14px">Or call <a href="tel:0184358957"><strong>0184 358 957</strong></a></p>
+      </div>
+      <div class="party-imgs">
+        <div class="ph c2" role="img" aria-label="A garden party table with a pink cloth, black plates and white chairs">Garden party table</div>
+        <div class="ph c3" role="img" aria-label="A long party table with white cloth, gold runner and black plates set outdoors">Long party table</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARENTS -->
+  <section id="parents">
+    <div class="wrap">
+      <span class="eyebrow">Parents</span>
+      <h2>For parents and guardians.</h2>
+      <p class="lead">Everything you need to know before your child’s first session. Questions? Call us on <a href="tel:0184358957">0184 358 957</a>.</p>
+      <div class="info">
+        <div><h3>Registering</h3><p>Send a registration request with your preferred activity, day and session. We’ll call or email to confirm your child’s place and payment arrangements.</p></div>
+        <div><h3>Session times</h3><p>Classes run Thursday to Sunday. Mornings are 8:00 am–12:30 pm and afternoons 1:30 pm–4:00 pm. Cooking is on Sundays only.</p></div>
+        <div><h3>Drop-off and pick-up</h3><p>Please arrive a few minutes before the session starts and collect your child on time at the end. Let us know in advance if someone else will be picking them up.</p></div>
+        <div><h3>What to wear</h3><p>Comfortable clothes that can get a little paint on them. We’ll tell you anything extra to bring, like swimwear, when we confirm the session.</p></div>
+        <div><h3>Fees</h3><p>Monthly membership is KSh 20,000 and covers every activity. You can also pay per session; see our <a href="#prices">prices</a>.</p></div>
+        <div><h3>Talk to us</h3><p>Have a question about your child’s needs, allergies or which activity suits them best?</p><p style="margin-top:10px"><a class="btn" href="tel:0184358957">Call 0184 358 957</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="days" id="gallery">
+    <div class="wrap">
+      <span class="eyebrow">Gallery</span>
+      <h2>A little peek inside our art days.</h2>
+      <p class="lead">Paint on the palette. Ideas on the canvas. Take a look at our young artists in action.</p>
+      <div class="gallery">
+        <div class="ph wide c2" role="img" aria-label="Children painting colourful pictures at AJ School of Arts">Children painting</div>
+        <div class="ph c3" role="img" aria-label="A young artist painting a blue silhouette on canvas">Blue silhouette</div>
+        <div class="ph c4" role="img" aria-label="A beach painting on an easel beside paint palettes">Beach painting</div>
+        <div class="ph" role="img" aria-label="A finished painting of a black tree on a red sky">Black tree, red sky</div>
+        <div class="ph c2" role="img" aria-label="A painting of a black acacia tree against a red sun on a blue easel">Acacia painting</div>
+        <div class="ph wide c3" role="img" aria-label="Children proudly showing their finished paintings">Proud young artists</div>
+        <div class="ph wide c4" role="img" aria-label="A child's acrylic painting of a dark tree, a blue bird and colourful splatters">Tree, bird and splatters</div>
+      </div>
+      <div class="video">
+        <h3 style="margin-bottom:14px">Watch a moment from class</h3>
+        <!-- Replace with your video: <video controls poster="images/poster.jpg"><source src="videos/class.mp4" type="video/mp4"></video> -->
+        <div class="ph c3" role="img" aria-label="Video placeholder">Your class video goes here</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="register" id="register">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--sun)">Register your child</span>
+      <h2>Their next favourite thing starts here.</h2>
+      <p class="lead">Choose a session, tell us a little about your child, and we’ll help you get started.</p>
+      <form id="regForm">
+        <div><label for="parent">Parent / guardian name</label><input id="parent" required></div>
+        <div><label for="child">Child’s name and age</label><input id="child" required></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" required></div>
+        <div><label for="email">Email</label><input id="email" type="email"></div>
+        <div>
+          <label for="activity">Activity</label>
+          <select id="activity">
+            <option>Monthly membership (all activities)</option>
+            <option>Art classes</option><option>Swimming</option><option>Video games</option>
+            <option>Basketball</option><option>Card games</option><option>Cooking (Sundays only)</option>
+          </select>
+        </div>
+        <div>
+          <label for="day">Preferred day</label>
+          <select id="day"><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+        </div>
+        <div class="full">
+          <label for="session">Session</label>
+          <select id="session"><option>Morning (8:00 am–12:30 pm)</option><option>Afternoon (1:30 pm–4:00 pm)</option></select>
+        </div>
+        <div class="full"><label for="notes">Anything we should know? (needs, allergies)</label><textarea id="notes" rows="3"></textarea></div>
+        <div class="full"><button class="btn" type="submit">Register your child</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>AJ School of Arts</h4>
+        <p>A place to make, play and discover.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Phone: <a href="tel:0184358957">0184 358 957</a></p>
+        <p>Email: <a href="mailto:ajschoolofarts.kenya@gmail.com">ajschoolofarts.kenya@gmail.com</a></p>
+        <p>Instagram: AJ school of Arts</p>
+        <p>TikTok: @aj.school.of.art</p>
+      </div>
+      <div>
+        <h4>Plan a visit</h4>
+        <p>Thursday, Friday, Saturday &amp; Sunday</p>
+        <p>8:00 am–12:30 pm · 1:30 pm–4:00 pm</p>
+        <p>Cooking on Sundays only</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 AJ School of Arts. All rights reserved.</span>
+      <span><a href="#register">Register your child</a> · <a href="#contact">Contact</a> · <a href="#">Privacy notice</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menu = document.getElementById('menu');
+  document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+
+  // Registration: opens an email to the school with the details filled in
+  document.getElementById('regForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value;
+    const body =
+      `Parent/guardian: ${v('parent')}\nChild (name, age): ${v('child')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\n` +
+      `Activity: ${v('activity')}\nPreferred day: ${v('day')}\nSession: ${v('session')}\nNotes: ${v('notes')}`;
+    window.location.href = 'mailto:ajschoolofarts.kenya@gmail.com?subject=' +
+      encodeURIComponent('Registration request') + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
